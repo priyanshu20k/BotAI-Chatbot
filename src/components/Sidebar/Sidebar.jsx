@@ -3,6 +3,8 @@ import { ThemeContext } from "../../theme/ThemeContext";
 import { Typography, Box, Stack, Button, useMediaQuery } from "@mui/material";
 import { Link } from "react-router-dom";
 import CloseIcon from "@mui/icons-material/Close";
+import botImg from "../../assets/bot.png";
+import editImg from "../../assets/edit.png";
 
 export default function Sidebar({ setChat, closeMenu }) {
   const { mode } = useContext(ThemeContext);
@@ -50,7 +52,7 @@ export default function Sidebar({ setChat, closeMenu }) {
           <Stack direction="row" spacing={1} alignItems="center">
             <Box
               component="img"
-              src="/src/assets/bot.png"
+              src={botImg}
               sx={{ width: 30, height: 30, borderRadius: '50%', objectFit: 'cover' }}
               onError={(e) => { e.target.style.display = 'none'; }}
             />
@@ -66,7 +68,7 @@ export default function Sidebar({ setChat, closeMenu }) {
 
           <Box
             component="img"
-            src="/src/assets/edit.png"
+            src={editImg}
             sx={{ width: 18, height: 18 }}
             onError={(e) => { e.target.style.display = 'none'; }}
           />

@@ -4,6 +4,8 @@ import ThumbDownOffAltIcon from "@mui/icons-material/ThumbDownOffAlt";
 import ThumbUpAltIcon from "@mui/icons-material/ThumbUpAlt";
 import { useEffect, useState } from "react";
 import { format } from "date-fns";
+import botImg from "../../assets/bot.png";
+import personImg from "../../assets/person.png";
 
 export default function ChatCard({
   details,
@@ -54,7 +56,7 @@ export default function ChatCard({
       >
         <Box
           component="img"
-          src={details.type === "AI" ? "/src/assets/bot.png" : "/src/assets/person.png"}
+          src={details.type === "AI" ? botImg : personImg}
           sx={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }}
           onError={(e) => { 
                 e.target.style.display = 'none';

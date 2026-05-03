@@ -1,18 +1,26 @@
-// ADDED Avatar to the imports below
-
-// ✅ Correct (Named imports only for MUI 9)
-// This is the stable way for MUI v6 + React 19
-import { Grid2 as Grid, Box, Typography, Stack, Avatar } from "@mui/material";
-import icon from "../../assets/bot.png";
+import { Box, Typography, Stack, Avatar } from "@mui/material";
+import Grid from "@mui/material/Grid2";
 import Card from "./Card";
-
+import botImg from "../../assets/bot.png";
 
 export default function InitialChat({ generateResponse }) {
   const initialData = [
-    { heading: "Hi, what is the weather", subtext: "Get immediate AI generated response" },
-    { heading: "Hi, what is my location", subtext: "Get immediate AI generated response" },
-    { heading: "Hi, what is the temperature", subtext: "Get immediate AI generated response" },
-    { heading: "Hi, how are you", subtext: "Get immediate AI generated response" },
+    {
+      heading: "Hi, what is the weather",
+      subtext: "Get immediate AI generated response",
+    },
+    {
+      heading: "Hi, what is my location",
+      subtext: "Get immediate AI generated response",
+    },
+    {
+      heading: "Hi, what is the temperature",
+      subtext: "Get immediate AI generated response",
+    },
+    {
+      heading: "Hi, how are you",
+      subtext: "Get immediate AI generated response",
+    },
   ];
 
   return (
@@ -31,16 +39,17 @@ export default function InitialChat({ generateResponse }) {
         >
           <Box
             component="img"
-            src={icon} // CHANGED: Use the imported 'icon' variable here
+            src={botImg}
             sx={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }}
             onError={(e) => { 
                 e.target.style.display = 'none';
+                // Fallback to Icon if image not found
                 const parent = e.target.parentElement;
                 if (parent && !parent.querySelector('.fallback-icon')) {
-                    const iconFallback = document.createElement('div');
-                    iconFallback.className = 'fallback-icon';
-                    iconFallback.innerHTML = '<svg style="width: 60px; height: 60px; color: #9785BA;" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8zm-5-9h10v2H7z"/></svg>';
-                    parent.appendChild(iconFallback);
+                    const icon = document.createElement('div');
+                    icon.className = 'fallback-icon';
+                    icon.innerHTML = '<svg style="width: 60px; height: 60px; color: #9785BA;" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8zm-5-9h10v2H7z"/></svg>';
+                    parent.appendChild(icon);
                 }
             }}
           />
