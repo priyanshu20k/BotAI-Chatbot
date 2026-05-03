@@ -1,0 +1,132 @@
+import { TextField, Box, Button, Stack, Snackbar } from "@mui/material";
+import { useEffect, useState, useRef } from "react";
+import { Link } from "react-router-dom";
+
+export default function ChatInput({
+  generateResponse,
+  setScroll,
+  chat,
+  clearChat,
+}) {
+  const [input, setInput] = useState("");
+  const inputRef = useRef(null);
+  const [showSnackbar, setShowSnackbar] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    generateResponse(input);
+    setInput("");
+    setScroll((prev) => !prev);
+  };
+
+  const handleSave = () => {
+    const chat_history = JSON.parse(localStorage.getItem("chat")) || [];
+
+    const date = new Date();
+
+    localStorage.setItem(
+      "chat",
+      JSON.stringify([{ chat: chat, datetime: date }, ...chat_history])
+    );
+
+    clearChat();
+
+    setShowSnackbar(true);
+  };
+
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, []);
+
+  return (
+    <Box flexShrink={0} px={{ xs: 0.5, md: 3 }} pb={{ xs: 1, md: 3 }}>
+      <Box component={"form"} onSubmit={handleSubmit}>
+        <Stack direction={"row"} spacing={{ xs: 0.5, md: 2 }}>
+          <TextField
+            placeholder="Message BotAI Chatbot..."
+            sx={{
+              flex: 1,
+              bgcolor: 'white',
+              borderRadius: 1,
+              "& .MuiOutlinedInput-root": {
+                borderRadius: '8px',
+                bgcolor: 'white',
+              },
+              "& input": {
+                fontSize: { xs: 12, md: 16 },
+                py: { xs: 1.2, md: 1.5 },
+                paddingLeft: { xs: 1, md: 2 },
+                paddingRight: { xs: 1, md: 2 },
+              },
+            }}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            required
+            inputRef={inputRef}
+          />
+          <Button
+            variant="contained"
+            type="submit"
+            sx={{
+              bgcolor: '#D7C7F4',
+              color: 'text.primary',
+              fontSize: { xs: 12, md: 16 },
+              fontWeight: 400,
+              textTransform: 'none',
+              px: { xs: 2.5, md: 4 },
+              borderRadius: '4px',
+              '&:hover': {
+                 bgcolor: '#C5B5E2'
+              },
+              "@media (max-width:767px)": {
+                minWidth: 0,
+              },
+            }}
+          >
+            Ask
+          </Button>
+          <Button
+            variant="contained"
+            onClick={handleSave}
+            disabled={!chat.length > 0}
+            sx={{
+              bgcolor: '#D7C7F4',
+              color: 'text.primary',
+              fontSize: { xs: 12, md: 16 },
+              fontWeight: 400,
+              textTransform: 'none',
+              px: { xs: 2.5, md: 4 },
+              borderRadius: '4px',
+              '&:hover': {
+                 bgcolor: '#C5B5E2'
+              },
+              "&.Mui-disabled": {
+                 bgcolor: '#E0E0E0',
+                 color: 'rgba(0,0,0,0.26)'
+              },
+              "@media (max-width:767px)": {
+                minWidth: 0,
+              },
+            }}
+          >
+            Save
+          </Button>
+        </Stack>
+      </Box>
+
+      <Snackbar
+        open={showSnackbar}
+        message={"Chat saved."}
+        onClose={() => setShowSnackbar(false)}
+        autoHideDuration={5000}
+        action={
+          <Link to="/history">
+            <Button size="small" sx={{ color: 'white' }}>See past conversations</Button>
+          </Link>
+        }
+      />
+    </Box>
+  );
+}
